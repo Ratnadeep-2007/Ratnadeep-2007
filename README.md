@@ -18,5 +18,8 @@
   <br />
   <a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn"><img src="./assets/kinetic-urban.svg" width="100%" alt="Urban Sound CNN — Audio classification using deep learning." /></a>
   <br />
+  <!-- Dynamic contribution data via DenverCoder1/github-readme-streak-stats; colors match the local Kinetic Typography assets. -->
+  <a href="https://github.com/Ratnadeep-2007"><img src="https://streak-stats.demolab.com/?user=Ratnadeep-2007&amp;background=191A19&amp;hide_border=true&amp;border_radius=0&amp;stroke=64655E&amp;ring=FFAD70&amp;fire=FFAD70&amp;currStreakNum=FAF7EE&amp;sideNums=FAF7EE&amp;currStreakLabel=FFAD70&amp;sideLabels=E7E5DC&amp;dates=E7E5DC&amp;card_width=800&amp;card_height=170&amp;disable_animations=true" width="100%" alt="GitHub contribution statistics: total contributions, current streak, and longest streak" /></a>
+  <br />
   <a href="https://github.com/Ratnadeep-2007?tab=repositories"><img src="./assets/kinetic-mindset.svg" width="100%" alt="04 / ENGINEERING.MINDSET — Research. Build. Verify. Improve. Explore all repositories." /></a>
 </div>
