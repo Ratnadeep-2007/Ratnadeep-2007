@@ -106,52 +106,53 @@ Docker · Git · GitHub · GitHub Actions · Pytest · Ruff · Playwright
 
 ## 03 / FEATURED.SYSTEMS
 
-### Olyder — Open-Source Code Verification
+### Olyder · Flagship open-source project
 
 **AI writes the code. Olyder verifies it.**
 
-Define acceptance criteria, run deterministic checks, and inspect evidence of what passed, failed or could not run.
+Define acceptance criteria, run deterministic checks, and inspect the evidence.
 
 <div align="center">
-
   <a href="https://github.com/Ratnadeep-2007/Olyder">
-    <img src="./assets/olyder-compact.svg" width="100%" alt="Olyder checkout verification example showing an incorrect $100 result failing and a corrected $75 result passing" />
+    <img src="./assets/olyder-compact.svg" width="100%" alt="Illustrative checkout regression: expected $75, before fix $100 fails, after fix $75 passes." />
   </a>
-
-  <br />
-
-  <a href="https://github.com/Ratnadeep-2007/Olyder">
-    <img src="https://img.shields.io/github/stars/Ratnadeep-2007/Olyder?style=flat-square&amp;logo=github&amp;color=FFAD70&amp;labelColor=191A19" alt="Olyder GitHub stars" />
-  </a>
-  <a href="https://pypi.org/project/olyder/">
-    <img src="https://img.shields.io/pypi/v/olyder?style=flat-square&amp;logo=pypi&amp;color=FFAD70&amp;labelColor=191A19" alt="Olyder PyPI version" />
-  </a>
-
-  <br />
-
-  <b><a href="https://github.com/Ratnadeep-2007/Olyder">Explore repository</a> · <a href="https://github.com/Ratnadeep-2007/Olyder#quick-start">Quick start</a></b>
-
 </div>
 
-### Selected Projects
+<div align="center">
+  <a href="https://github.com/Ratnadeep-2007/Olyder"><img src="https://img.shields.io/github/stars/Ratnadeep-2007/Olyder?style=flat-square&amp;logo=github&amp;color=FFAD70&amp;labelColor=191A19" alt="Olyder GitHub stars" /></a>
+  <a href="https://pypi.org/project/olyder/"><img src="https://img.shields.io/pypi/v/olyder?style=flat-square&amp;logo=pypi&amp;color=FFAD70&amp;labelColor=191A19" alt="Olyder PyPI version" /></a>
+  <br />
+  <b><a href="https://github.com/Ratnadeep-2007/Olyder">Repository</a> · <a href="https://github.com/Ratnadeep-2007/Olyder#quick-start">Quick start</a></b>
+</div>
 
-| Project | What it does |
-| :--- | :--- |
-| **[Synora](https://github.com/Ratnadeep-2007/Synora)** | Multi-channel ingestion, project memory and evolving Excalidraw architecture. |
-| **[VoiceRAG](https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI)** | Multilingual speech-to-text, Qdrant retrieval and grounded responses. |
-| **[Spider Smart](https://github.com/Ratnadeep-2007/SpiderSmartSolution)** | Inventory management with authentication, audit logs and metadata records. |
-| **[MediStream](https://github.com/Ratnadeep-2007/MediStream)** | AI-assisted, shift-based clinical workflow management. |
-| **[Urban Sound CNN](https://github.com/Ratnadeep-2007/urban-sound-binary-cnn)** | Siren vs. non-siren classification using mel-spectrograms and CNNs. |
+### Selected systems
 
-[ClipVault verification case study →](https://github.com/Ratnadeep-2007/Olyder/blob/main/docs/CLIPVAULT_CASE_STUDY.md)
+<div align="center">
+  <a href="https://github.com/Ratnadeep-2007/Synora"><img src="./assets/featured-synora.svg" width="49%" alt="Synora — multi-channel ingestion, project memory and living Excalidraw architecture" /></a>
+  <a href="https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI"><img src="./assets/featured-voicerag.svg" width="49%" alt="VoiceRAG — multilingual speech-to-text, Qdrant retrieval and grounded responses" /></a>
+  <br />
+  <a href="https://github.com/Ratnadeep-2007/SpiderSmartSolution"><img src="./assets/featured-spider.svg" width="49%" alt="Spider Smart — inventory management, authentication and audit trails" /></a>
+  <a href="https://github.com/Ratnadeep-2007/MediStream"><img src="./assets/featured-medistream.svg" width="49%" alt="MediStream — AI-assisted shift-based clinical workflow management" /></a>
+  <br />
+  <a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn"><img src="./assets/featured-urban.svg" width="49%" alt="Urban Sound CNN — audio classification with mel-spectrograms and CNNs" /></a>
+  <a href="https://github.com/Ratnadeep-2007/Olyder/blob/main/docs/CLIPVAULT_CASE_STUDY.md"><img src="./assets/featured-clipvault.svg" width="49%" alt="ClipVault — public Olyder verification case study of a local clipboard utility" /></a>
+</div>
 
 <details>
-<summary><b>More experiments</b></summary>
+<summary><b>Project index &amp; more experiments</b></summary>
 
+- [Synora](https://github.com/Ratnadeep-2007/Synora) — multi-channel ingestion, project memory and living Excalidraw architecture.
+- [VoiceRAG](https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI) — multilingual speech-to-text, Qdrant retrieval and grounded responses.
+- [Spider Smart](https://github.com/Ratnadeep-2007/SpiderSmartSolution) — inventory management, authentication and audit trails.
+- [MediStream](https://github.com/Ratnadeep-2007/MediStream) — AI-assisted shift-based clinical workflow management.
+- [Urban Sound CNN](https://github.com/Ratnadeep-2007/urban-sound-binary-cnn) — audio classification with mel-spectrograms and CNNs.
+- [ClipVault](https://github.com/Ratnadeep-2007/Olyder/blob/main/docs/CLIPVAULT_CASE_STUDY.md) — public Olyder verification case study of a local clipboard utility.
 - [NLP Experiments](https://github.com/Ratnadeep-2007/NLP)
 - [Document Automation](https://github.com/Ratnadeep-2007/multi_doc_writer)
 
 </details>
+
+[Explore all repositories →](https://github.com/Ratnadeep-2007?tab=repositories)
 
 ---
 
