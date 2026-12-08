@@ -1,14 +1,18 @@
 <div align="center">
 
-  <img src="./assets/hero-compact.svg" width="100%" alt="Ratnadeep Patil — AI Systems Developer" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/blue-hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/blue-hero-light.svg" />
+    <img src="./assets/blue-hero-light.svg" width="100%" alt="Ratnadeep Patil — AI Systems Developer" />
+  </picture>
 
   <br />
 
   <a href="https://github.com/Ratnadeep-2007?tab=followers">
-    <img src="https://img.shields.io/github/followers/Ratnadeep-2007?style=flat-square&amp;logo=github&amp;color=FFAD70&amp;labelColor=191A19&amp;label=Followers" alt="GitHub followers" />
+    <img src="https://img.shields.io/github/followers/Ratnadeep-2007?style=flat-square&amp;logo=github&amp;color=0D47A1&amp;labelColor=1E3A5F&amp;label=Followers" alt="GitHub followers" />
   </a>
   <a href="https://github.com/Ratnadeep-2007?tab=repositories">
-    <img src="https://img.shields.io/badge/Open_Source-Explore_Projects-FFAD70?style=flat-square&amp;logo=github&amp;labelColor=191A19" alt="Explore open-source projects" />
+    <img src="https://img.shields.io/badge/Open_Source-Explore_Projects-0D47A1?style=flat-square&amp;logo=github&amp;labelColor=1E3A5F" alt="Explore open-source projects" />
   </a>
 
   <br />
@@ -21,11 +25,9 @@
 
 ## 01 / WHO.AM.I
 
-**AI Systems Developer · Open-Source Builder · B.Tech AI/ML '28**
+**B.Tech AI/ML '28 · Open-source developer**
 
-I build AI agents, retrieval systems and developer tools, with a focus on reliable software and practical engineering.
-
-**Focus areas:** Agentic AI · RAG · Voice AI · Automation
+Building AI agents, retrieval systems and developer tools with a focus on reliability and practical engineering.
 
 ---
 
@@ -39,12 +41,8 @@ I build AI agents, retrieval systems and developer tools, with a focus on reliab
   </picture>
 </div>
 
-| Artificial Intelligence | Software Engineering |
-| :--- | :--- |
-| AI Agents & Agentic Workflows | Python & TypeScript |
-| Retrieval-Augmented Generation | FastAPI & Next.js |
-| NLP & Voice AI | PostgreSQL & Supabase |
-| Machine Learning | Git & GitHub Actions |
+**AI:** Agents · RAG · NLP · Voice AI · Machine learning  
+**Engineering:** Python · TypeScript · FastAPI · React · Next.js · PostgreSQL · GitHub Actions
 
 ---
 
@@ -59,16 +57,20 @@ Deterministic-first verification for AI-generated code against user-defined acce
 <div align="center">
 
   <a href="https://github.com/Ratnadeep-2007/Olyder">
-    <img src="./assets/olyder-compact.svg" width="100%" alt="Olyder checkout verification example showing an incorrect $100 result failing and a corrected $75 result passing" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/blue-olyder-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/blue-olyder-light.svg" />
+      <img src="./assets/blue-olyder-light.svg" width="100%" alt="Illustrative checkout test: expected $75; $100 fails before the fix and $75 passes after the fix." />
+    </picture>
   </a>
 
   <br />
 
   <a href="https://github.com/Ratnadeep-2007/Olyder">
-    <img src="https://img.shields.io/github/stars/Ratnadeep-2007/Olyder?style=flat-square&amp;logo=github&amp;color=FFAD70&amp;labelColor=191A19" alt="Olyder GitHub stars" />
+    <img src="https://img.shields.io/github/stars/Ratnadeep-2007/Olyder?style=flat-square&amp;logo=github&amp;color=0D47A1&amp;labelColor=1E3A5F" alt="Olyder GitHub stars" />
   </a>
   <a href="https://pypi.org/project/olyder/">
-    <img src="https://img.shields.io/pypi/v/olyder?style=flat-square&amp;logo=pypi&amp;color=FFAD70&amp;labelColor=191A19" alt="Olyder PyPI version" />
+    <img src="https://img.shields.io/pypi/v/olyder?style=flat-square&amp;logo=pypi&amp;color=0D47A1&amp;labelColor=1E3A5F" alt="Olyder PyPI version" />
   </a>
 
   <br />
@@ -114,7 +116,11 @@ flowchart LR
 <summary><b>GitHub activity</b></summary>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com/?user=Ratnadeep-2007&amp;background=191A19&amp;hide_border=true&amp;ring=FFAD70&amp;fire=FFAD70&amp;currStreakNum=FAF7EE&amp;sideNums=FAF7EE&amp;currStreakLabel=FFAD70&amp;sideLabels=E7E5DC&amp;dates=E7E5DC" width="85%" alt="GitHub contribution and streak statistics" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=Ratnadeep-2007&amp;background=0B1F3A&amp;hide_border=true&amp;border_radius=0&amp;stroke=315578&amp;ring=90CAF9&amp;fire=90CAF9&amp;currStreakNum=E3F2FD&amp;sideNums=E3F2FD&amp;currStreakLabel=90CAF9&amp;sideLabels=D5E8FB&amp;dates=D5E8FB&amp;disable_animations=true" />
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=Ratnadeep-2007&amp;background=E3F2FD&amp;hide_border=true&amp;border_radius=0&amp;stroke=90CAF9&amp;ring=0D47A1&amp;fire=0D47A1&amp;currStreakNum=0D47A1&amp;sideNums=0D47A1&amp;currStreakLabel=0D47A1&amp;sideLabels=193C62&amp;dates=193C62&amp;disable_animations=true" />
+    <img src="https://streak-stats.demolab.com/?user=Ratnadeep-2007&amp;background=E3F2FD&amp;hide_border=true&amp;border_radius=0&amp;stroke=90CAF9&amp;ring=0D47A1&amp;fire=0D47A1&amp;currStreakNum=0D47A1&amp;sideNums=0D47A1&amp;currStreakLabel=0D47A1&amp;sideLabels=193C62&amp;dates=193C62&amp;disable_animations=true" width="85%" alt="GitHub contribution and streak statistics" />
+  </picture>
 </div>
 
 </details>
