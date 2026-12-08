@@ -45,14 +45,15 @@ developer = {
 
 <p align="left">
   <img src="https://skillicons.dev/icons?i=python&amp;theme=dark" width="40" height="40" alt="Python" title="Python" />
+  <img src="https://skillicons.dev/icons?i=c&amp;theme=dark" width="40" height="40" alt="C" title="C" />
   <img src="https://skillicons.dev/icons?i=cpp&amp;theme=dark" width="40" height="40" alt="C++" title="C++" />
+  <img src="https://skillicons.dev/icons?i=rust&amp;theme=dark" width="40" height="40" alt="Rust" title="Rust" />
   <img src="https://skillicons.dev/icons?i=java&amp;theme=dark" width="40" height="40" alt="Java" title="Java" />
   <img src="https://skillicons.dev/icons?i=js&amp;theme=dark" width="40" height="40" alt="JavaScript" title="JavaScript" />
   <img src="https://skillicons.dev/icons?i=ts&amp;theme=dark" width="40" height="40" alt="TypeScript" title="TypeScript" />
-  <img src="https://skillicons.dev/icons?i=solidity&amp;theme=dark" width="40" height="40" alt="Solidity" title="Solidity" />
 </p>
 
-Python · C++ · Java · JavaScript · TypeScript · SQL · Solidity
+Python · C · C++ · Rust · Java · JavaScript · TypeScript · SQL
 
 **Web & Frontend**
 
