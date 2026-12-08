@@ -31,33 +31,35 @@ I build intelligent systems that connect AI models with reliable software engine
 
 ## 02 / TECH.EXPERIENCE
 
-<div align="center">
+**Languages & Frontend**
 
-<b>Languages &amp; frontend</b>
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=python&amp;theme=dark" width="44" height="44" alt="Python" title="Python" />
+  <img src="https://skillicons.dev/icons?i=cpp&amp;theme=dark" width="44" height="44" alt="C++" title="C++" />
+  <img src="https://skillicons.dev/icons?i=js&amp;theme=dark" width="44" height="44" alt="JavaScript" title="JavaScript" />
+  <img src="https://skillicons.dev/icons?i=ts&amp;theme=dark" width="44" height="44" alt="TypeScript" title="TypeScript" />
+  <img src="https://skillicons.dev/icons?i=react&amp;theme=dark" width="44" height="44" alt="React" title="React" />
+  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="44" height="44" alt="Next.js" title="Next.js" />
+  <img src="https://skillicons.dev/icons?i=tailwind&amp;theme=dark" width="44" height="44" alt="Tailwind CSS" title="Tailwind CSS" />
+</p>
 
-<br />
+Python · C++ · JavaScript · TypeScript · React · Next.js · Tailwind CSS
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,cpp,js,ts,react,nextjs,tailwind&amp;theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,cpp,js,ts,react,nextjs,tailwind&amp;theme=light" />
-  <img src="https://skillicons.dev/icons?i=python,cpp,js,ts,react,nextjs,tailwind&amp;theme=dark" alt="Python, C++, JavaScript, TypeScript, React, Next.js and Tailwind CSS" />
-</picture>
+**Backend, Data & Tools**
 
-<br />
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" width="44" height="44" alt="FastAPI" title="FastAPI" />
+  <img src="https://skillicons.dev/icons?i=postgres&amp;theme=dark" width="44" height="44" alt="PostgreSQL" title="PostgreSQL" />
+  <img src="https://skillicons.dev/icons?i=sqlite&amp;theme=dark" width="44" height="44" alt="SQLite" title="SQLite" />
+  <img src="https://skillicons.dev/icons?i=supabase&amp;theme=dark" width="44" height="44" alt="Supabase" title="Supabase" />
+  <img src="https://skillicons.dev/icons?i=docker&amp;theme=dark" width="44" height="44" alt="Docker" title="Docker" />
+  <img src="https://skillicons.dev/icons?i=git&amp;theme=dark" width="44" height="44" alt="Git" title="Git" />
+  <img src="https://skillicons.dev/icons?i=github&amp;theme=dark" width="44" height="44" alt="GitHub" title="GitHub" />
+</p>
 
-<b>Backend, data &amp; tools</b>
+FastAPI · PostgreSQL · SQLite · Supabase · Docker · Git · GitHub
 
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=fastapi,postgres,sqlite,supabase,docker,git,github&amp;theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=fastapi,postgres,sqlite,supabase,docker,git,github&amp;theme=light" />
-  <img src="https://skillicons.dev/icons?i=fastapi,postgres,sqlite,supabase,docker,git,github&amp;theme=dark" alt="FastAPI, PostgreSQL, SQLite, Supabase, Docker, Git and GitHub" />
-</picture>
-
-</div>
-
-**AI/ML:** Agents · RAG · NLP · Speech-to-text · Qdrant · Audio classification
+**AI/ML** — AI agents · RAG · NLP · Speech-to-text · Qdrant · Audio classification
 
 ---
 
