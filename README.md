@@ -23,11 +23,19 @@
 
 **Building AI beyond the model.**
 
-I turn AI models into dependable systems that **retrieve, remember and act**.
-
-`AI Agents` · `Multilingual RAG` · `Multimodal Workflows` · `Long-term Memory`
-
-B.Tech AI/ML '28 · Open-source developer
+```python
+developer = {
+    "name": "Ratnadeep Patil",
+    "role": "AI Systems Developer",
+    "education": "B.Tech AI/ML '28",
+    "focus": [
+        "AI Agents", "Multilingual RAG",
+        "Multimodal Workflows", "Long-term Memory"
+    ],
+    "currently_building": "Olyder",
+    "principle": "Research. Build. Verify. Improve."
+}
+```
 
 ---
 
@@ -36,32 +44,51 @@ B.Tech AI/ML '28 · Open-source developer
 **Languages & Frontend**
 
 <p align="left">
-  <img src="https://skillicons.dev/icons?i=python&amp;theme=dark" width="44" height="44" alt="Python" title="Python" />
-  <img src="https://skillicons.dev/icons?i=cpp&amp;theme=dark" width="44" height="44" alt="C++" title="C++" />
-  <img src="https://skillicons.dev/icons?i=js&amp;theme=dark" width="44" height="44" alt="JavaScript" title="JavaScript" />
-  <img src="https://skillicons.dev/icons?i=ts&amp;theme=dark" width="44" height="44" alt="TypeScript" title="TypeScript" />
-  <img src="https://skillicons.dev/icons?i=react&amp;theme=dark" width="44" height="44" alt="React" title="React" />
-  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="44" height="44" alt="Next.js" title="Next.js" />
-  <img src="https://skillicons.dev/icons?i=tailwind&amp;theme=dark" width="44" height="44" alt="Tailwind CSS" title="Tailwind CSS" />
+  <img src="https://skillicons.dev/icons?i=python&amp;theme=dark" width="40" height="40" alt="Python" title="Python" />
+  <img src="https://skillicons.dev/icons?i=cpp&amp;theme=dark" width="40" height="40" alt="C++" title="C++" />
+  <img src="https://skillicons.dev/icons?i=js&amp;theme=dark" width="40" height="40" alt="JavaScript" title="JavaScript" />
+  <img src="https://skillicons.dev/icons?i=ts&amp;theme=dark" width="40" height="40" alt="TypeScript" title="TypeScript" />
+  <img src="https://skillicons.dev/icons?i=html&amp;theme=dark" width="40" height="40" alt="HTML" title="HTML" />
+  <img src="https://skillicons.dev/icons?i=css&amp;theme=dark" width="40" height="40" alt="CSS" title="CSS" />
+  <img src="https://skillicons.dev/icons?i=react&amp;theme=dark" width="40" height="40" alt="React" title="React" />
+  <img src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="40" height="40" alt="Next.js" title="Next.js" />
+  <img src="https://skillicons.dev/icons?i=tailwind&amp;theme=dark" width="40" height="40" alt="Tailwind CSS" title="Tailwind CSS" />
+  <img src="https://skillicons.dev/icons?i=vite&amp;theme=dark" width="40" height="40" alt="Vite" title="Vite" />
 </p>
 
-Python · C++ · JavaScript · TypeScript · React · Next.js · Tailwind CSS
+Python · C++ · JavaScript · TypeScript · HTML · CSS · React · Next.js · Tailwind CSS · Vite · Excalidraw
 
-**Backend, Data & Tools**
+**Backend & Data**
 
 <p align="left">
-  <img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" width="44" height="44" alt="FastAPI" title="FastAPI" />
-  <img src="https://skillicons.dev/icons?i=postgres&amp;theme=dark" width="44" height="44" alt="PostgreSQL" title="PostgreSQL" />
-  <img src="https://skillicons.dev/icons?i=sqlite&amp;theme=dark" width="44" height="44" alt="SQLite" title="SQLite" />
-  <img src="https://skillicons.dev/icons?i=supabase&amp;theme=dark" width="44" height="44" alt="Supabase" title="Supabase" />
-  <img src="https://skillicons.dev/icons?i=docker&amp;theme=dark" width="44" height="44" alt="Docker" title="Docker" />
-  <img src="https://skillicons.dev/icons?i=git&amp;theme=dark" width="44" height="44" alt="Git" title="Git" />
-  <img src="https://skillicons.dev/icons?i=github&amp;theme=dark" width="44" height="44" alt="GitHub" title="GitHub" />
+  <img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" width="40" height="40" alt="FastAPI" title="FastAPI" />
+  <img src="https://skillicons.dev/icons?i=nodejs&amp;theme=dark" width="40" height="40" alt="Node.js" title="Node.js" />
+  <img src="https://skillicons.dev/icons?i=npm&amp;theme=dark" width="40" height="40" alt="npm" title="npm" />
+  <img src="https://skillicons.dev/icons?i=postgres&amp;theme=dark" width="40" height="40" alt="PostgreSQL" title="PostgreSQL" />
+  <img src="https://skillicons.dev/icons?i=sqlite&amp;theme=dark" width="40" height="40" alt="SQLite" title="SQLite" />
+  <img src="https://skillicons.dev/icons?i=supabase&amp;theme=dark" width="40" height="40" alt="Supabase" title="Supabase" />
 </p>
 
-FastAPI · PostgreSQL · SQLite · Supabase · Docker · Git · GitHub
+FastAPI · Node.js · npm · PostgreSQL · SQLite · Supabase · SQLAlchemy · Pydantic · Uvicorn · HTTPX
 
-**AI/ML** — AI agents · RAG · NLP · Speech-to-text · Qdrant · Audio classification
+**AI, ML & Retrieval**
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=pytorch&amp;theme=dark" width="40" height="40" alt="PyTorch" title="PyTorch" />
+</p>
+
+PyTorch · NumPy · SciPy · Sentence Transformers · Qdrant · FAISS
+
+**Engineering & Testing**
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=docker&amp;theme=dark" width="40" height="40" alt="Docker" title="Docker" />
+  <img src="https://skillicons.dev/icons?i=git&amp;theme=dark" width="40" height="40" alt="Git" title="Git" />
+  <img src="https://skillicons.dev/icons?i=github&amp;theme=dark" width="40" height="40" alt="GitHub" title="GitHub" />
+  <img src="https://skillicons.dev/icons?i=githubactions&amp;theme=dark" width="40" height="40" alt="GitHub Actions" title="GitHub Actions" />
+</p>
+
+Docker · Git · GitHub · GitHub Actions · Pytest · Ruff · Playwright
 
 ---
 
