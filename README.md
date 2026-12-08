@@ -23,22 +23,41 @@
 
 **B.Tech AI/ML '28 · Open-source developer**
 
-Building AI agents, retrieval systems and developer tools with a focus on reliability and practical engineering.
+I build intelligent systems that connect AI models with reliable software engineering.
+
+**Current focus:** AI agents · Multilingual RAG · Multimodal workflows · Long-term memory
 
 ---
 
 ## 02 / TECH.EXPERIENCE
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,cpp,ts,react,nextjs,fastapi,postgres,supabase,git,github&amp;theme=dark&amp;perline=10">
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,cpp,ts,react,nextjs,fastapi,postgres,supabase,git,github&amp;theme=light&amp;perline=10">
-    <img src="https://skillicons.dev/icons?i=python,cpp,ts,react,nextjs,fastapi,postgres,supabase,git,github&amp;theme=dark&amp;perline=10" alt="Python, C++, TypeScript, React, Next.js, FastAPI, PostgreSQL, Supabase, Git and GitHub" />
-  </picture>
+
+<b>Languages &amp; frontend</b>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,cpp,js,ts,react,nextjs,tailwind&amp;theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,cpp,js,ts,react,nextjs,tailwind&amp;theme=light" />
+  <img src="https://skillicons.dev/icons?i=python,cpp,js,ts,react,nextjs,tailwind&amp;theme=dark" alt="Python, C++, JavaScript, TypeScript, React, Next.js and Tailwind CSS" />
+</picture>
+
+<br />
+
+<b>Backend, data &amp; tools</b>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=fastapi,postgres,sqlite,supabase,docker,git,github&amp;theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=fastapi,postgres,sqlite,supabase,docker,git,github&amp;theme=light" />
+  <img src="https://skillicons.dev/icons?i=fastapi,postgres,sqlite,supabase,docker,git,github&amp;theme=dark" alt="FastAPI, PostgreSQL, SQLite, Supabase, Docker, Git and GitHub" />
+</picture>
+
 </div>
 
-**AI:** Agents · RAG · NLP · Voice AI · Machine learning  
-**Engineering:** Python · TypeScript · FastAPI · React · Next.js · PostgreSQL · GitHub Actions
+**AI/ML:** Agents · RAG · NLP · Speech-to-text · Qdrant · Audio classification
 
 ---
 
@@ -48,7 +67,7 @@ Building AI agents, retrieval systems and developer tools with a focus on reliab
 
 **AI writes the code. Olyder verifies it.**
 
-Deterministic-first verification for AI-generated code against user-defined acceptance criteria.
+Define acceptance criteria, run deterministic checks, and inspect evidence of what passed, failed or could not run.
 
 <div align="center">
 
@@ -73,13 +92,15 @@ Deterministic-first verification for AI-generated code against user-defined acce
 
 ### Selected Projects
 
-| Project | Description |
+| Project | What it does |
 | :--- | :--- |
-| **[Synora](https://github.com/Ratnadeep-2007/Synora)** | Project-aware AI and contextual memory. |
-| **[VoiceRAG](https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI)** | Multilingual voice-enabled retrieval. |
-| **[ClipVault case study](https://github.com/Ratnadeep-2007/Olyder/blob/main/docs/CLIPVAULT_CASE_STUDY.md)** | Local clipboard utility — verification pilot. |
-| **[Spider Smart](https://github.com/Ratnadeep-2007/SpiderSmartSolution)** | Inventory management and traceability. |
-| **[Urban Sound CNN](https://github.com/Ratnadeep-2007/urban-sound-binary-cnn)** | Deep learning for audio classification. |
+| **[Synora](https://github.com/Ratnadeep-2007/Synora)** | Multi-channel ingestion, project memory and evolving Excalidraw architecture. |
+| **[VoiceRAG](https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI)** | Multilingual speech-to-text, Qdrant retrieval and grounded responses. |
+| **[Spider Smart](https://github.com/Ratnadeep-2007/SpiderSmartSolution)** | Inventory management with authentication, audit logs and metadata records. |
+| **[MediStream](https://github.com/Ratnadeep-2007/MediStream)** | AI-assisted, shift-based clinical workflow management. |
+| **[Urban Sound CNN](https://github.com/Ratnadeep-2007/urban-sound-binary-cnn)** | Siren vs. non-siren classification using mel-spectrograms and CNNs. |
+
+[ClipVault verification case study →](https://github.com/Ratnadeep-2007/Olyder/blob/main/docs/CLIPVAULT_CASE_STUDY.md)
 
 <details>
 <summary><b>More experiments</b></summary>
@@ -95,13 +116,18 @@ Deterministic-first verification for AI-generated code against user-defined acce
 
 > Research thoughtfully. Build practically. Verify rigorously.
 
+**Research → Design → Build → Verify → Ship**
+
+A simplified retrieval-system architecture inspired by Synora and VoiceRAG:
+
 ```mermaid
 flowchart LR
-    A[Research] --> B[Design]
-    B --> C[Build]
-    C --> D[Verify]
-    D --> E[Ship]
-    D -. Improve .-> C
+    A[Text and audio] --> B[Models and embeddings]
+    B --> C[Retrieval and memory]
+    C --> D[FastAPI services]
+    D --> E[React / Next.js]
+    classDef stage fill:#191A19,stroke:#FFAD70,color:#FAF7EE,stroke-width:1px;
+    class A,B,C,D,E stage;
 ```
 
 <details>
