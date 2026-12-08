@@ -21,11 +21,13 @@
 
 ## 01 / WHO.AM.I
 
-**B.Tech AI/ML '28 · Open-source developer**
+**Building AI beyond the model.**
 
-I build intelligent systems that connect AI models with reliable software engineering.
+I turn AI models into dependable systems that **retrieve, remember and act**.
 
-**Current focus:** AI agents · Multilingual RAG · Multimodal workflows · Long-term memory
+`AI Agents` · `Multilingual RAG` · `Multimodal Workflows` · `Long-term Memory`
+
+B.Tech AI/ML '28 · Open-source developer
 
 ---
 
