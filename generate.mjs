@@ -31,13 +31,13 @@ const links = [
   ['linkedin', 'LinkedIn', 'IN'], ['github', 'GitHub', 'GH'], ['email', 'Email', 'AT'],
 ];
 const dark = {
-  bg: '#140a0b', panel: '#1c1011', edge: '#2e1a1c', text: '#fbf3ec', mute: '#b49a96',
-  ink: '#ff7778', squares: ['#24100f', '#5a0d12', '#9a1218', '#e1141a', '#ff5a5e'],
-  portraitShadow: '#c7a9a5',
+  bg: '#0d1117', panel: '#101821', edge: '#293541', text: '#e6edf3', mute: '#9baab9',
+  ink: '#ff7778', squares: ['#161f29', '#5a0d12', '#9a1218', '#e1141a', '#ff5a5e'],
+  portraitShadow: '#c5cbd2',
 };
 const light = {
-  bg: '#fbf3ec', panel: '#fff8f3', edge: '#ead3cc', text: '#1e0b0c', mute: '#7a5e5a',
-  ink: '#9a0b10', squares: ['#f1e2dd', '#f7c6bf', '#f08a80', '#e1141a', '#9a0b10'],
+  bg: '#ffffff', panel: '#f5f8fa', edge: '#d0d7de', text: '#1f2328', mute: '#515e6c',
+  ink: '#9a0b10', squares: ['#ebedf0', '#f7c6bf', '#f08a80', '#e1141a', '#9a0b10'],
   portraitShadow: '#ffffff',
 };
 
