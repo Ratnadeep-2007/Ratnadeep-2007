@@ -179,12 +179,17 @@ function photoOrientation(exif) {
 // covering 65% of the frame, offset 14% from the left. It is applied both to
 // photo.jpg overrides and to the checked-in seed below, so the two agree.
 const portraitCrop = { left: 0.14, top: 0, size: 0.65 };
+const portraitTones = [20, 32, 49, 69, 92, 119];
+const portraitColors = {
+  dark: ['#194330', '#20563c', '#276e49', '#2d8952', '#3bad66', '#64ce81', '#a2eaa5'],
+  light: ['#15452e', '#1c5737', '#276d44', '#33834d', '#46a55e', '#68c278', '#a0dda0'],
+};
 
 async function loadSeedPortrait() {
   const text = await readFile(new URL('./portrait-seed.txt', import.meta.url), 'utf8');
   const rows = text.split(/\r?\n/).map((row) => row.trim()).filter(Boolean);
-  if (rows.length !== 40 || rows.some((row) => !/^[0-4]{40}$/.test(row))) {
-    throw new Error('portrait-seed.txt must hold 40 rows of 40 digits (0-4)');
+  if (rows.length !== 40 || rows.some((row) => !/^[0-7]{40}$/.test(row))) {
+    throw new Error('portrait-seed.txt must hold 40 rows of 40 digits (0-7)');
   }
   return rows.flatMap((row, y) => [...row].map((digit, x) => [x, y, Number(digit)]));
 }
@@ -199,23 +204,32 @@ async function loadPortrait() {
     const top = Math.floor(image.height * portraitCrop.top);
     const brightness = new Float64Array(1600);
     const samples = new Uint32Array(1600);
+    const foreground = new Uint32Array(1600);
+    const luminance = (pixel) =>
+      0.2126 * image.data[pixel] + 0.7152 * image.data[pixel + 1] + 0.0722 * image.data[pixel + 2];
     for (let y = 0; y < side; y++) {
       for (let x = 0; x < side; x++) {
         const pixel = ((y + top) * image.width + x + left) * 4;
         const cell = Math.floor(y * 40 / side) * 40 + Math.floor(x * 40 / side);
-        brightness[cell] += 0.2126 * image.data[pixel] + 0.7152 * image.data[pixel + 1] + 0.0722 * image.data[pixel + 2];
+        const gray = luminance(pixel);
+        // Exclude the light backdrop from the mean so boundary cells keep the subject's tone.
+        if (gray < 195) {
+          brightness[cell] += gray;
+          foreground[cell]++;
+        }
         samples[cell]++;
       }
     }
     return tiles(40, 40, 0, 0, 1).map(([x, y], index) => {
       const pixel = ((top + Math.floor(y * side / 40)) * image.width + left + Math.floor(x * side / 40)) * 4;
-      const gray = samples[index] ? brightness[index] / samples[index]
-        : 0.2126 * image.data[pixel] + 0.7152 * image.data[pixel + 1] + 0.0722 * image.data[pixel + 2];
+      const coverage = samples[index] ? foreground[index] / samples[index] : Number(luminance(pixel) < 195);
+      const gray = foreground[index] ? brightness[index] / foreground[index] : luminance(pixel);
+      const level = coverage < 0.45 ? 0 : 1 + portraitTones.filter((threshold) => gray >= threshold).length;
       const positions = [
         [x, y], [39 - x, y], [39 - x, 39 - y], [x, 39 - y],
         [y, x], [39 - y, x], [39 - y, 39 - x], [y, 39 - x],
       ];
-      return [...(positions[orientation - 1] ?? positions[0]), Math.min(4, Math.floor((255 - gray) / 49))];
+      return [...(positions[orientation - 1] ?? positions[0]), level];
     });
   } catch (error) {
     const reason = error.code === 'ENOENT' ? 'photo.jpg is missing' : 'Could not decode photo.jpg';
@@ -246,7 +260,7 @@ function header(theme, portrait) {
     const letters = [...name].map((letter, index) =>
       animate(bitmap(letter, 260 + 36 * index, 100, 6, theme.ink), 0.75 + index * 0.145, 1.01 + index * 0.145)).join('');
     return plate(20, 20, 216, 216, theme.panel, theme.edge) +
-      coloredTiles(face, 4, theme.squares) +
+      coloredTiles(face, 4, [theme.squares[0], ...(theme === dark ? portraitColors.dark : portraitColors.light)]) +
       label('@' + username, 260, 71, 15, theme.ink, { weight: 700 }) +
       squarePath(grid, 5, theme.squares[0]) +
       animate(coloredTiles(noise.filter((cell) => cell[2]), 5, theme.squares), 0.65, 1.2, { ghost: true }) +
