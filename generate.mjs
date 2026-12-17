@@ -3,8 +3,11 @@ import jpeg from 'jpeg-js';
 import { loadProfile, saveFile, username } from './profile-data.mjs';
 
 // JetBrains Mono Medium glyphs and Simple Icons marks, rasterized as square masks.
-const [pixelGlyphs, stackLogos] = await Promise.all(
-  ['./pixel-glyphs.json', './stack-logos.json'].map(async (file) =>
+// The LinkedIn mask adapts Font Awesome's icon (CC BY 4.0).
+// https://github.com/FortAwesome/Font-Awesome/blob/6.x/svgs/brands/linkedin.svg
+// ContextGuard's mask comes from its favicon. The other project marks are original.
+const [pixelGlyphs, stackLogos, cardLogos] = await Promise.all(
+  ['./pixel-glyphs.json', './stack-logos.json', './card-logos.json'].map(async (file) =>
     JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'))),
 );
 const width = 840;
@@ -24,13 +27,13 @@ const stack = [
   ['pydantic', 'Pydantic'], ['githubactions', 'GitHub Actions'],
 ];
 const projects = [
-  ['olyder', 'Olyder', 'verification framework for coding agents', 'OL'],
-  ['voicerag', 'VoiceRAG', 'low-latency voice RAG', 'VR'],
-  ['synora', 'Synora', 'agent memory / project knowledge', 'SY'],
-  ['contextguard', 'ContextGuard', 'context safety for agents', 'CG'],
+  ['olyder', 'Olyder', 'verification framework for coding agents'],
+  ['voicerag', 'VoiceRAG', 'low-latency voice RAG'],
+  ['synora', 'Synora', 'agent memory / project knowledge'],
+  ['contextguard', 'ContextGuard', 'context safety for agents'],
 ];
 const links = [
-  ['linkedin', 'LinkedIn', 'IN'], ['github', 'GitHub', 'GH'], ['email', 'Email', 'AT'],
+  ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['email', 'Email'],
 ];
 const dark = {
   bg: '#0d1117', panel: '#101821', edge: '#293541', text: '#e6edf3', mute: '#9baab9',
@@ -287,13 +290,18 @@ function aboutCard(theme) {
     }).join(''));
 }
 
+function pixelLogo(rows, x, y, ink, scale = 1) {
+  const transform = 'translate(' + x + ' ' + y + ')' + (scale === 1 ? '' : ' scale(' + scale + ')');
+  return '<g transform="' + transform + '">' +
+    squarePath(maskPoints(rows, 27), 0.93, ink) + '</g>';
+}
+
 function stackLogo(id, x, y, ink) {
   if (id === 'microsoft') {
     return ['#f25022', '#7fba00', '#00a4ef', '#ffb900'].map((color, index) =>
       squarePath([[x + index % 2 * 14, y + Math.floor(index / 2) * 14]], 13, color)).join('');
   }
-  return '<g transform="translate(' + x + ' ' + y + ')">' +
-    squarePath(maskPoints(stackLogos[id], 27), 0.93, ink) + '</g>';
+  return pixelLogo(stackLogos[id], x, y, ink);
 }
 
 function stackCard(theme) {
@@ -412,7 +420,7 @@ function projectCard(theme) {
   const tileWidth = 414;
   const tileHeight = 106;
   return scene(224, 'Projects', projects.map(([, name, summary]) => name + ' — ' + summary).join(' · '),
-    theme, 4.75, (animate) => projects.map(([id, name, summary, initials], index) => {
+    theme, 4.75, (animate) => projects.map(([id, name, summary], index) => {
       const x = index % 2 * 426;
       const y = Math.floor(index / 2) * 118;
       const time = 0.18 + 0.36 * index;
@@ -421,7 +429,7 @@ function projectCard(theme) {
         plate(x + 17, y + 25, 54, 54, theme.panel, theme.edge) +
         label(name, x + 86, y + 48, 20, theme.text, { weight: 700 }) +
         label(summary, x + 86, y + 72, 12, theme.mute) +
-        animate(bitmap(initials, x + 26, y + 40, 3, theme.ink) +
+        animate(pixelLogo(cardLogos[id], x + 27, y + 35, theme.ink, 1.25) +
           squarePath([[377 + x, y + 27], [383 + x, y + 21], [389 + x, y + 15], [383 + x, y + 15], [389 + x, y + 21]], 4, theme.squares[3]),
         time, time + 0.32, { from: 'translateY(7px)' });
     }).join(''));
@@ -431,13 +439,13 @@ function linksCard(theme) {
   const tileWidth = 272;
   const tileHeight = 65;
   return scene(tileHeight, 'Links', links.map(([, name]) => name).join(' · '), theme, 4.5, (animate) =>
-    links.map(([id, name, initials], index) => {
+    links.map(([id, name], index) => {
       const x = index * 284;
       const time = 0.22 + index * 0.48;
       return '<view id="' + id + '" viewBox="' + [x, 0, tileWidth, tileHeight].join(' ') + '"/>' +
         plate(x + 1, 1, tileWidth - 2, tileHeight - 2, theme.bg, theme.edge) +
         label(name, x + 69, 39, 18, theme.text, { weight: 700 }) +
-        animate(bitmap(initials, x + 19, 22, 3, theme.ink) +
+        animate(pixelLogo(cardLogos[id], x + 19, 19, theme.ink) +
           squarePath([[228 + x, 30], [234 + x, 30], [240 + x, 24], [240 + x, 36], [246 + x, 30]], 4, theme.squares[3]),
         time, time + 0.32, { from: 'translateX(-7px)' });
     }).join(''));
