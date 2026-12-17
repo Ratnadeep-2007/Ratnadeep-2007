@@ -31,12 +31,14 @@ const links = [
   ['linkedin', 'LinkedIn', 'IN'], ['github', 'GitHub', 'GH'], ['email', 'Email', 'AT'],
 ];
 const dark = {
-  bg: '#0d1117', panel: '#101821', edge: '#293541', text: '#e6edf3', mute: '#9baab9',
-  ink: '#56d364', squares: ['#161f29', '#0e4429', '#006d32', '#26a641', '#39d353'],
+  bg: '#140a0b', panel: '#1c1011', edge: '#2e1a1c', text: '#fbf3ec', mute: '#b49a96',
+  ink: '#ff7778', squares: ['#24100f', '#5a0d12', '#9a1218', '#e1141a', '#ff5a5e'],
+  portraitShadow: '#c7a9a5',
 };
 const light = {
-  bg: '#ffffff', panel: '#f5f8fa', edge: '#d0d7de', text: '#1f2328', mute: '#515e6c',
-  ink: '#116329', squares: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'],
+  bg: '#fbf3ec', panel: '#fff8f3', edge: '#ead3cc', text: '#1e0b0c', mute: '#7a5e5a',
+  ink: '#9a0b10', squares: ['#f1e2dd', '#f7c6bf', '#f08a80', '#e1141a', '#9a0b10'],
+  portraitShadow: '#ffffff',
 };
 
 const glyphs = {
@@ -171,11 +173,11 @@ function photoOrientation(exif) {
 // covering 65% of the frame, offset 14% from the left. It is applied both to
 // photo.jpg overrides and to the checked-in seed below, so the two agree.
 const portraitCrop = { left: 0.14, top: 0, size: 0.65 };
-const portraitSize = 80;
+const portraitSize = 40;
 const portraitTones = [20, 32, 49, 69, 92, 119];
 const portraitColors = {
-  dark: ['#194330', '#20563c', '#276e49', '#2d8952', '#3bad66', '#64ce81', '#a2eaa5'],
-  light: ['#15452e', '#1c5737', '#276d44', '#33834d', '#46a55e', '#68c278', '#a0dda0'],
+  dark: ['#52191e', '#6e2026', '#90272e', '#b6373d', '#de5156', '#fa7d7c', '#ffd4ca'],
+  light: ['#65161e', '#82212a', '#a02d33', '#ba4144', '#d05b5d', '#e08480', '#f1b1a5'],
 };
 
 async function loadSeedPortrait() {
@@ -244,8 +246,10 @@ function header(theme, portrait) {
   return scene(272, name, headline + ' · @' + username, theme, 6.1, (animate) => {
     const pitch = 200 / Math.sqrt(portrait.length);
     const colors = [theme.squares[0], ...(theme === dark ? portraitColors.dark : portraitColors.light)];
+    const silhouette = new Set(portrait.filter(([, , level]) => level).map(([x, y]) => x + ',' + y));
+    const shadow = portrait.filter(([x, y, level]) => !level && silhouette.has((x - 1) + ',' + (y - 1)));
     const face = '<g transform="translate(29 29) scale(' + pitch + ')">' +
-      coloredTiles(portrait, 0.8, colors) + '</g>';
+      coloredTiles(portrait, 0.8, colors) + squarePath(shadow, 0.8, theme.portraitShadow) + '</g>';
     const grid = tiles(name.length * 10, 16, 0, 0, 1);
     // Seeded noise keeps generated files stable across runs.
     let seed = 2007;
