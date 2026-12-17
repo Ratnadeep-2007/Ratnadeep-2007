@@ -20,6 +20,8 @@ const about = [
 const stack = [
   ['python', 'Python'], ['fastapi', 'FastAPI'], ['react', 'React'], ['typescript', 'TypeScript'], ['postgresql', 'PostgreSQL'],
   ['langgraph', 'LangGraph'], ['qdrant', 'Qdrant'], ['docker', 'Docker'], ['git', 'Git'], ['microsoft', 'Microsoft 365', '/ Copilot Studio'],
+  ['nextdotjs', 'Next.js'], ['tailwindcss', 'Tailwind CSS'], ['vite', 'Vite'],
+  ['pydantic', 'Pydantic'], ['githubactions', 'GitHub Actions'],
 ];
 const projects = [
   ['olyder', 'Olyder', 'verification framework for coding agents', 'OL'],
@@ -295,11 +297,16 @@ function stackLogo(id, x, y, ink) {
 }
 
 function stackCard(theme) {
-  return scene(273, 'Stack', stack.map(([, name, extra]) => [name, extra].filter(Boolean).join(' ')).join(', '),
-    theme, 6.15, (animate) => section(theme, 'STACK') +
+  const columns = 5;
+  const rowHeight = 94;
+  const rows = Math.ceil(stack.length / columns);
+  const height = 85 + rows * rowHeight;
+  const duration = 2.65 + stack.length * 0.35;
+  return scene(height, 'Stack', stack.map(([, name, extra]) => [name, extra].filter(Boolean).join(' ')).join(', '),
+    theme, duration, (animate) => section(theme, 'STACK') +
     stack.map(([id, name, extra], index) => {
-      const x = 29 + index % 5 * 158;
-      const y = 69 + Math.floor(index / 5) * 94;
+      const x = 29 + index % columns * 158;
+      const y = 69 + Math.floor(index / columns) * rowHeight;
       const time = 0.15 + index * 0.35;
       return animate(plate(x, y, 150, 83, theme.panel, theme.edge) +
         squarePath(tiles(13, 1, x + 11, y + 11, 10), 3, theme.squares[1]) +

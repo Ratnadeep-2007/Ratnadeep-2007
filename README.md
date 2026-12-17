@@ -15,7 +15,7 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="./assets/stack.svg">
-<img src="./assets/light/stack.svg" width="840" alt="Stack: Python, FastAPI, React, TypeScript, PostgreSQL, LangGraph, Qdrant, Docker, Git, Microsoft 365 / Copilot Studio.">
+<img src="./assets/light/stack.svg" width="840" alt="Stack: Python, FastAPI, React, TypeScript, PostgreSQL, LangGraph, Qdrant, Docker, Git, Microsoft 365 / Copilot Studio, Next.js, Tailwind CSS, Vite, Pydantic, GitHub Actions.">
 </picture>
 </p>
 
