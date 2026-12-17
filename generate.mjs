@@ -2,6 +2,11 @@ import { mkdir, readFile } from 'node:fs/promises';
 import jpeg from 'jpeg-js';
 import { loadProfile, saveFile, username } from './profile-data.mjs';
 
+// JetBrains Mono Medium glyphs and Simple Icons marks, rasterized as square masks.
+const [pixelGlyphs, stackLogos] = await Promise.all(
+  ['./pixel-glyphs.json', './stack-logos.json'].map(async (file) =>
+    JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'))),
+);
 const width = 840;
 const name = 'Ratnadeep Patil';
 const headline = 'B.Tech (AI/ML) @ Universal AI University, Mumbai';
@@ -13,8 +18,8 @@ const about = [
   'Open to AI/agent internships',
 ];
 const stack = [
-  ['PY', 'Python'], ['FA', 'FastAPI'], ['RE', 'React'], ['TS', 'TypeScript'], ['PG', 'PostgreSQL'],
-  ['LG', 'LangGraph'], ['QD', 'Qdrant'], ['DK', 'Docker'], ['GT', 'Git'], ['MS', 'Microsoft 365', '/ Copilot Studio'],
+  ['python', 'Python'], ['fastapi', 'FastAPI'], ['react', 'React'], ['typescript', 'TypeScript'], ['postgresql', 'PostgreSQL'],
+  ['langgraph', 'LangGraph'], ['qdrant', 'Qdrant'], ['docker', 'Docker'], ['git', 'Git'], ['microsoft', 'Microsoft 365', '/ Copilot Studio'],
 ];
 const projects = [
   ['olyder', 'Olyder', 'verification framework for coding agents', 'OL'],
@@ -44,25 +49,7 @@ const glyphs = {
   S: [15,16,16,14,1,1,30], T: [31,4,4,4,4,4,4], U: [17,17,17,17,17,17,14],
   V: [17,17,17,17,17,10,4], W: [17,17,17,21,21,27,17], X: [17,17,10,4,10,17,17],
   Y: [17,17,10,4,4,4,4], Z: [31,1,2,4,8,16,31],
-  a: [0,0,14,1,15,17,15], d: [1,1,15,17,17,17,15], e: [0,0,14,17,31,16,14],
-  i: [4,0,12,4,4,4,14], l: [12,4,4,4,4,4,14], n: [0,0,30,17,17,17,17],
-  p: [0,0,30,17,30,16,16], t: [8,8,30,8,8,9,6], ' ': [],
-  b: [16,16,30,17,17,17,30], c: [0,0,14,17,16,17,14], f: [6,9,8,28,8,8,8],
-  g: [0,0,15,17,15,1,14], h: [16,16,30,17,17,17,17], j: [2,0,6,2,2,18,12],
-  k: [16,16,18,20,24,20,18], m: [0,0,26,21,21,17,17], o: [0,0,14,17,17,17,14],
-  q: [0,0,15,17,15,1,1], r: [0,0,22,25,16,16,16], s: [0,0,15,16,14,1,30],
-  u: [0,0,17,17,17,19,13], v: [0,0,17,17,17,10,4], w: [0,0,17,17,21,21,10],
-  x: [0,0,17,10,4,10,17], y: [0,0,17,17,15,1,14], z: [0,0,31,2,4,8,31],
-  0: [14,17,19,21,25,17,14], 1: [4,12,4,4,4,4,14], 2: [14,17,1,6,8,16,31],
-  3: [30,1,1,14,1,1,30], 4: [2,6,10,18,31,2,2], 5: [31,16,16,30,1,1,30],
-  6: [14,16,16,30,17,17,14], 7: [31,1,2,4,8,8,8], 8: [14,17,17,14,17,17,14],
-  9: [14,17,17,15,1,1,14],
-  '@': [14,17,23,21,23,16,14], '$': [4,15,20,14,5,30,4], '(': [2,4,8,8,8,4,2],
-  ')': [8,4,2,2,2,4,8], '/': [1,1,2,4,8,16,16], ',': [0,0,0,0,0,4,8],
-  ':': [0,0,4,0,0,4,0], '.': [0,0,0,0,0,0,4], '·': [0,0,0,4,0,0,0],
-  '-': [0,0,0,14,0,0,0], '—': [0,0,0,31,0,0,0], '+': [0,0,4,31,4,0,0],
-  '=': [0,0,31,0,31,0,0], '≈': [0,0,9,22,0,9,22], '%': [25,26,2,4,8,11,19],
-  '#': [10,10,31,10,31,10,10], '_': [0,0,0,0,0,0,31], '?': [14,17,1,6,4,0,4],
+  '?': [14,17,1,6,4,0,4], ' ': [],
 };
 const xml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
@@ -88,16 +75,21 @@ function bitmap(text, x, y, pitch, fill) {
 function plate(x, y, w, h, fill, stroke = 'none') {
   return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + stroke + '"/>';
 }
+const maskPoints = (rows, columns, offset = 0) => rows.flatMap((mask, row) =>
+  Array.from({ length: columns }, (_, col) => col)
+    .filter((col) => mask & (1 << col)).map((col) => [offset + col, row]));
+
 function label(content, x, y, size, fill, { weight = 400, anchor = 'start' } = {}) {
   if (!content) return '';
   const text = content.normalize('NFKD').replace(/\p{Mark}/gu, '');
-  const scale = size / 60;
-  const span = ([...text].length * 36 - 6) * scale;
+  const scale = size / 16;
+  const span = [...text].length * 10 * scale;
   const left = x - (anchor === 'end' ? span : anchor === 'middle' ? span / 2 : 0);
-  const grid = bitmap(text, 0, 0, 6, fill);
-  const stroke = weight > 400 ? ' stroke="' + fill + '" stroke-width="0.55"' : '';
-  return '<g transform="translate(' + left.toFixed(2) + ' ' + (y - 41 * scale).toFixed(2) +
-    ') scale(' + scale.toFixed(4) + ')"' + stroke + '>' + grid + '</g>';
+  const points = [...text].flatMap((letter, index) =>
+    maskPoints(pixelGlyphs[letter] ?? pixelGlyphs['?'], 10, index * 10));
+  const grid = squarePath(points, weight > 400 ? 0.98 : 0.9, fill);
+  return '<g transform="translate(' + left.toFixed(2) + ' ' + (y - 15 * scale).toFixed(2) +
+    ') scale(' + scale + ')">' + grid + '</g>';
 }
 function rule(theme, x, y, count, pitch = 12) {
   return squarePath(tiles(count, 1, x, y, pitch), 2, theme.edge);
@@ -179,6 +171,7 @@ function photoOrientation(exif) {
 // covering 65% of the frame, offset 14% from the left. It is applied both to
 // photo.jpg overrides and to the checked-in seed below, so the two agree.
 const portraitCrop = { left: 0.14, top: 0, size: 0.65 };
+const portraitSize = 80;
 const portraitTones = [20, 32, 49, 69, 92, 119];
 const portraitColors = {
   dark: ['#194330', '#20563c', '#276e49', '#2d8952', '#3bad66', '#64ce81', '#a2eaa5'],
@@ -188,8 +181,8 @@ const portraitColors = {
 async function loadSeedPortrait() {
   const text = await readFile(new URL('./portrait-seed.txt', import.meta.url), 'utf8');
   const rows = text.split(/\r?\n/).map((row) => row.trim()).filter(Boolean);
-  if (rows.length !== 40 || rows.some((row) => !/^[0-7]{40}$/.test(row))) {
-    throw new Error('portrait-seed.txt must hold 40 rows of 40 digits (0-7)');
+  if (rows.length !== portraitSize || rows.some((row) => row.length !== portraitSize || !/^[0-7]+$/.test(row))) {
+    throw new Error('portrait-seed.txt must hold ' + portraitSize + ' rows of ' + portraitSize + ' digits (0-7)');
   }
   return rows.flatMap((row, y) => [...row].map((digit, x) => [x, y, Number(digit)]));
 }
@@ -202,15 +195,15 @@ async function loadPortrait() {
     const side = Math.max(1, Math.floor(Math.min(image.width, image.height) * portraitCrop.size));
     const left = Math.floor(image.width * portraitCrop.left);
     const top = Math.floor(image.height * portraitCrop.top);
-    const brightness = new Float64Array(1600);
-    const samples = new Uint32Array(1600);
-    const foreground = new Uint32Array(1600);
+    const brightness = new Float64Array(portraitSize ** 2);
+    const samples = new Uint32Array(portraitSize ** 2);
+    const foreground = new Uint32Array(portraitSize ** 2);
     const luminance = (pixel) =>
       0.2126 * image.data[pixel] + 0.7152 * image.data[pixel + 1] + 0.0722 * image.data[pixel + 2];
     for (let y = 0; y < side; y++) {
       for (let x = 0; x < side; x++) {
         const pixel = ((y + top) * image.width + x + left) * 4;
-        const cell = Math.floor(y * 40 / side) * 40 + Math.floor(x * 40 / side);
+        const cell = Math.floor(y * portraitSize / side) * portraitSize + Math.floor(x * portraitSize / side);
         const gray = luminance(pixel);
         // Exclude the light backdrop from the mean so boundary cells keep the subject's tone.
         if (gray < 195) {
@@ -220,14 +213,15 @@ async function loadPortrait() {
         samples[cell]++;
       }
     }
-    return tiles(40, 40, 0, 0, 1).map(([x, y], index) => {
-      const pixel = ((top + Math.floor(y * side / 40)) * image.width + left + Math.floor(x * side / 40)) * 4;
+    const edge = portraitSize - 1;
+    return tiles(portraitSize, portraitSize, 0, 0, 1).map(([x, y], index) => {
+      const pixel = ((top + Math.floor(y * side / portraitSize)) * image.width + left + Math.floor(x * side / portraitSize)) * 4;
       const coverage = samples[index] ? foreground[index] / samples[index] : Number(luminance(pixel) < 195);
       const gray = foreground[index] ? brightness[index] / foreground[index] : luminance(pixel);
       const level = coverage < 0.45 ? 0 : 1 + portraitTones.filter((threshold) => gray >= threshold).length;
       const positions = [
-        [x, y], [39 - x, y], [39 - x, 39 - y], [x, 39 - y],
-        [y, x], [39 - y, x], [39 - y, 39 - x], [y, 39 - x],
+        [x, y], [edge - x, y], [edge - x, edge - y], [x, edge - y],
+        [y, x], [edge - y, x], [edge - y, edge - x], [y, edge - x],
       ];
       return [...(positions[orientation - 1] ?? positions[0]), level];
     });
@@ -248,8 +242,11 @@ async function loadPortrait() {
 
 function header(theme, portrait) {
   return scene(272, name, headline + ' · @' + username, theme, 6.1, (animate) => {
-    const face = portrait.map(([x, y, level]) => [29 + x * 5, 29 + y * 5, level]);
-    const grid = tiles(name.length * 6 - 1, 7, 260, 100, 6);
+    const pitch = 200 / Math.sqrt(portrait.length);
+    const colors = [theme.squares[0], ...(theme === dark ? portraitColors.dark : portraitColors.light)];
+    const face = '<g transform="translate(29 29) scale(' + pitch + ')">' +
+      coloredTiles(portrait, 0.8, colors) + '</g>';
+    const grid = tiles(name.length * 10, 16, 0, 0, 1);
     // Seeded noise keeps generated files stable across runs.
     let seed = 2007;
     const noise = grid.map(([x, y]) => {
@@ -258,12 +255,12 @@ function header(theme, portrait) {
       return [x, y, value < 0.55 ? 0 : 1 + Math.floor((value - 0.55) * 8.88)];
     });
     const letters = [...name].map((letter, index) =>
-      animate(bitmap(letter, 260 + 36 * index, 100, 6, theme.ink), 0.75 + index * 0.145, 1.01 + index * 0.145)).join('');
+      animate(label(letter, 260 + 36 * index, 146, 57.6, theme.ink), 0.75 + index * 0.145, 1.01 + index * 0.145)).join('');
     return plate(20, 20, 216, 216, theme.panel, theme.edge) +
-      coloredTiles(face, 4, [theme.squares[0], ...(theme === dark ? portraitColors.dark : portraitColors.light)]) +
+      face +
       label('@' + username, 260, 71, 15, theme.ink, { weight: 700 }) +
-      squarePath(grid, 5, theme.squares[0]) +
-      animate(coloredTiles(noise.filter((cell) => cell[2]), 5, theme.squares), 0.65, 1.2, { ghost: true }) +
+      '<g transform="translate(260 92) scale(3.6)">' + squarePath(grid, 0.84, theme.squares[0]) +
+      animate(coloredTiles(noise.filter((cell) => cell[2]), 0.84, theme.squares), 0.65, 1.2, { ghost: true }) + '</g>' +
       letters + label(headline, 260, 178, 16, theme.text) +
       rule(theme, 260, 210, 45) + rule(theme, 29, 251, 66);
   });
@@ -284,16 +281,25 @@ function aboutCard(theme) {
     }).join(''));
 }
 
+function stackLogo(id, x, y, ink) {
+  if (id === 'microsoft') {
+    return ['#f25022', '#7fba00', '#00a4ef', '#ffb900'].map((color, index) =>
+      squarePath([[x + index % 2 * 14, y + Math.floor(index / 2) * 14]], 13, color)).join('');
+  }
+  return '<g transform="translate(' + x + ' ' + y + ')">' +
+    squarePath(maskPoints(stackLogos[id], 27), 0.93, ink) + '</g>';
+}
+
 function stackCard(theme) {
   return scene(273, 'Stack', stack.map(([, name, extra]) => [name, extra].filter(Boolean).join(' ')).join(', '),
     theme, 6.15, (animate) => section(theme, 'STACK') +
-    stack.map(([initials, name, extra], index) => {
+    stack.map(([id, name, extra], index) => {
       const x = 29 + index % 5 * 158;
       const y = 69 + Math.floor(index / 5) * 94;
       const time = 0.15 + index * 0.35;
       return animate(plate(x, y, 150, 83, theme.panel, theme.edge) +
         squarePath(tiles(13, 1, x + 11, y + 11, 10), 3, theme.squares[1]) +
-        bitmap(initials, x + 11, y + 22, 3, theme.ink) +
+        stackLogo(id, x + 11, y + 21, theme.ink) +
         label(name, x + 11, y + (extra ? 61 : 67), 13, theme.text, { weight: 700 }) +
         (extra ? label(extra, x + 11, y + 76, 12, theme.mute) : ''),
       time, time + 0.36, { from: 'perspective(140px) rotateX(-85deg)' });
