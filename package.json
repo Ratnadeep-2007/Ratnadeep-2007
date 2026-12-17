@@ -1,0 +1,8 @@
+{
+  "name": "ratnadeep-profile-readme",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "generate": "node generate.mjs" },
+  "dependencies": { "jpeg-js": "0.4.4" }
+}
