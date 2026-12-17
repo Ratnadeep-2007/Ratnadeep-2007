@@ -175,14 +175,28 @@ function photoOrientation(exif) {
   return 1;
 }
 
+// One face-focused crop, tuned for the current photo: a top-anchored square
+// covering 65% of the frame, offset 14% from the left. It is applied both to
+// photo.jpg overrides and to the checked-in seed below, so the two agree.
+const portraitCrop = { left: 0.14, top: 0, size: 0.65 };
+
+async function loadSeedPortrait() {
+  const text = await readFile(new URL('./portrait-seed.txt', import.meta.url), 'utf8');
+  const rows = text.split(/\r?\n/).map((row) => row.trim()).filter(Boolean);
+  if (rows.length !== 40 || rows.some((row) => !/^[0-4]{40}$/.test(row))) {
+    throw new Error('portrait-seed.txt must hold 40 rows of 40 digits (0-4)');
+  }
+  return rows.flatMap((row, y) => [...row].map((digit, x) => [x, y, Number(digit)]));
+}
+
 async function loadPortrait() {
   try {
     const jpg = await readFile(new URL('./photo.jpg', import.meta.url));
     const image = jpeg.decode(jpg, { useTArray: true });
     const orientation = photoOrientation(image.exifBuffer);
-    const side = Math.min(image.width, image.height);
-    const left = Math.floor((image.width - side) / 2);
-    const top = Math.floor((image.height - side) / 2);
+    const side = Math.max(1, Math.floor(Math.min(image.width, image.height) * portraitCrop.size));
+    const left = Math.floor(image.width * portraitCrop.left);
+    const top = Math.floor(image.height * portraitCrop.top);
     const brightness = new Float64Array(1600);
     const samples = new Uint32Array(1600);
     for (let y = 0; y < side; y++) {
@@ -205,8 +219,16 @@ async function loadPortrait() {
     });
   } catch (error) {
     const reason = error.code === 'ENOENT' ? 'photo.jpg is missing' : 'Could not decode photo.jpg';
-    console.warn(reason + '. Using the placeholder square-face.');
-    return placeholder();
+    // The seed keeps the real portrait on GitHub Actions, where the local
+    // photo files are absent; the synthetic face remains the last resort.
+    try {
+      const seed = await loadSeedPortrait();
+      console.warn(reason + '. Using the checked-in portrait seed.');
+      return seed;
+    } catch {
+      console.warn(reason + '. Using the placeholder square-face.');
+      return placeholder();
+    }
   }
 }
 

@@ -1,1 +1,5 @@
 /node_modules/
+# Original photos stay local; the checked-in portrait-seed.txt is the
+# durable portrait the daily GitHub Actions refresh renders from.
+/photo.jpg
+/white_bg_Rd.png
