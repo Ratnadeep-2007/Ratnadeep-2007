@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Atlas · README preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../preview.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+      <a href="../index.html">← All concepts</a>
+      <div class="toolbar" role="group" aria-label="Preview theme">
+  <button type="button" data-theme="auto" aria-pressed="true">System</button>
+  <button type="button" data-theme="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+</div>
+      <a href="README.md">Markdown source ↗</a>
+    </div></header>
+    <main class="readme" aria-label="Project Atlas candidate">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.gif">
+  <img src="./assets/banner-light.gif" width="920" alt="An orbit diagram connects sites for verification, retrieval, and application work.">
+</picture>
+<h1>Ratnadeep Patil</h1>
+<p>I build AI and full-stack systems. Here’s a map of the work, grouped by what each project helps someone do.</p>
+<p><a href="https://ratnadeep-signal-paths.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/ratnadeep-patil/">LinkedIn</a> · <a href="https://github.com/Ratnadeep-2007?tab=repositories">Browse repositories</a></p>
+<h2>Verify a result</h2>
+<p><a href="https://github.com/Ratnadeep-2007/Olyder"><strong>Olyder</strong></a> runs acceptance checks against AI-generated code and keeps the output so reviewers can inspect the verdict. Its offline cart replay shows how the same test can catch and then confirm a discount fix.</p>
+<h2>Find and keep knowledge</h2>
+<ul>
+<li><a href="https://github.com/Ratnadeep-2007/Synora"><strong>Synora</strong></a> links decisions and architecture back to their project sources.</li>
+<li><a href="https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI"><strong>VoiceRAG</strong></a> turns multilingual spoken questions into dense retrieval queries.</li>
+</ul>
+<h2>Track or classify records</h2>
+<ul>
+<li><a href="https://github.com/Ratnadeep-2007/SpiderSmartSolution"><strong>Spider Smart Solution</strong></a> records stock movements with an audit trail.</li>
+<li><a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn"><strong>Urban Sound CNN</strong></a> experiments with recognizing categories in urban audio.</li>
+</ul>
+<p><strong>Stack</strong> · Python, TypeScript, FastAPI, React, Next.js, PostgreSQL, Qdrant, Git<br />
+<strong>Focus</strong> · AI agents and retrieval-augmented generation</p>
+
+    </main>
+    
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('[data-theme]')];
+  const rules = [...document.querySelectorAll('picture source')].map(source => [source, source.media]);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.theme;
+      root.style.colorScheme = mode === 'auto' ? '' : mode;
+      for (const [source, original] of rules) {
+        const scheme = original.match(/prefers-color-scheme:\s*(dark|light)/)?.[1];
+        if (mode === 'auto' || !scheme) source.media = original;
+        else if (mode !== scheme) source.media = 'not all';
+        else source.media = original.replace(/\s*and\s*\(prefers-color-scheme:[^)]+\)|\(prefers-color-scheme:[^)]+\)/, '').trim() || 'all';
+      }
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+</script>
+
+</body>
+</html>

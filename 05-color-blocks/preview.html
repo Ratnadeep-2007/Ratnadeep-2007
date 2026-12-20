@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Blocks · README preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../preview.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+      <a href="../index.html">← All concepts</a>
+      <div class="toolbar" role="group" aria-label="Preview theme">
+  <button type="button" data-theme="auto" aria-pressed="true">System</button>
+  <button type="button" data-theme="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+</div>
+      <a href="README.md">Markdown source ↗</a>
+    </div></header>
+    <main class="readme" aria-label="Color Blocks candidate">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.gif">
+  <img src="./assets/banner-light.png" width="920" alt="Color-blocked folio banner for Ratnadeep Patil, AI systems developer, showing five sliding tiles for Olyder, Synora, VoiceRAG, Spider Smart Solution, and Urban Sound CNN.">
+</picture>
+<h1>Ratnadeep Patil</h1>
+<p><strong>AI systems developer</strong> · <a href="https://ratnadeep-signal-paths.vercel.app/">Signal Paths Portfolio</a> · <a href="https://www.linkedin.com/in/ratnadeep-patil/">LinkedIn</a> · <a href="https://github.com/Ratnadeep-2007?tab=repositories">All Repositories</a></p>
+<blockquote>
+<p>From research to reliable software — I build AI agents, retrieval systems, and verification tools that hold up outside a demo.</p>
+</blockquote>
+<h2>Project Folio</h2>
+<table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>Project</th>
+<th>Engineering Focus</th>
+<th>Core Proof &amp; Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01</code></td>
+<td><strong><a href="https://github.com/Ratnadeep-2007/Olyder">Olyder</a></strong></td>
+<td>Deterministic acceptance checks</td>
+<td>Runs reproducible checks from <code>olyder.json</code>; offline checkout replay flags <strong>$100</strong> regression against expected <strong>$75</strong> (<code>Python</code>).</td>
+</tr>
+<tr>
+<td><code>02</code></td>
+<td><strong><a href="https://github.com/Ratnadeep-2007/Synora">Synora</a></strong></td>
+<td>Multi-channel project memory</td>
+<td>Turns meetings, messages, and uploads into evidence-linked memory and a living architecture workspace (<code>FastAPI</code> · <code>Next.js</code>).</td>
+</tr>
+<tr>
+<td><code>03</code></td>
+<td><strong><a href="https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI">VoiceRAG</a></strong></td>
+<td>Multilingual voice retrieval</td>
+<td>Routes spoken queries through speech-to-text into dense vector retrieval (<code>Python</code> · <code>Qdrant</code> · <code>RAG</code>).</td>
+</tr>
+<tr>
+<td><code>04</code></td>
+<td><strong><a href="https://github.com/Ratnadeep-2007/SpiderSmartSolution">Spider Smart Solution</a></strong></td>
+<td>Traceable inventory platform</td>
+<td>Tracks physical asset records with audit logs and automated snapshotting (<code>React</code> · <code>TypeScript</code> · <code>FastAPI</code> · <code>PostgreSQL</code>).</td>
+</tr>
+<tr>
+<td><code>05</code></td>
+<td><strong><a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn">Urban Sound CNN</a></strong></td>
+<td>Audio deep learning</td>
+<td>Classifies urban recordings via mel-spectrogram convolutional networks (<code>Python</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2>How the Stack Pairs</h2>
+<ul>
+<li><strong>Intelligence &amp; Verification</strong> — <code>Python</code>, <code>FastAPI</code>, <code>Qdrant</code>, <code>AI agents</code>, and <code>RAG</code> for deterministic checks, retrieval pipelines, and structured memory.</li>
+<li><strong>Interfaces &amp; Persistence</strong> — <code>TypeScript</code>, <code>React</code>, <code>Next.js</code>, <code>PostgreSQL</code>, and <code>Git</code> for full-stack workflows, audit history, and reproducible delivery.</li>
+</ul>
+<hr />
+<p><strong><a href="https://ratnadeep-signal-paths.vercel.app/">Portfolio · Signal Paths</a></strong> · <strong><a href="https://www.linkedin.com/in/ratnadeep-patil/">LinkedIn</a></strong> · <strong><a href="https://github.com/Ratnadeep-2007?tab=repositories">GitHub Repositories</a></strong></p>
+
+    </main>
+    
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('[data-theme]')];
+  const rules = [...document.querySelectorAll('picture source')].map(source => [source, source.media]);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.theme;
+      root.style.colorScheme = mode === 'auto' ? '' : mode;
+      for (const [source, original] of rules) {
+        const scheme = original.match(/prefers-color-scheme:\s*(dark|light)/)?.[1];
+        if (mode === 'auto' || !scheme) source.media = original;
+        else if (mode !== scheme) source.media = 'not all';
+        else source.media = original.replace(/\s*and\s*\(prefers-color-scheme:[^)]+\)|\(prefers-color-scheme:[^)]+\)/, '').trim() || 'all';
+      }
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+</script>
+
+</body>
+</html>

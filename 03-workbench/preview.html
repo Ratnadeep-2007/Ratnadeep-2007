@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification Workbench · README preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../preview.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+      <a href="../index.html">← All concepts</a>
+      <div class="toolbar" role="group" aria-label="Preview theme">
+  <button type="button" data-theme="auto" aria-pressed="true">System</button>
+  <button type="button" data-theme="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+</div>
+      <a href="README.md">Markdown source ↗</a>
+    </div></header>
+    <main class="readme" aria-label="Verification Workbench candidate">
+<h1>Ratnadeep Patil · AI systems developer</h1>
+<p>I build verification tools, retrieval systems, and the applications that use them.</p>
+<p><a href="https://ratnadeep-signal-paths.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/ratnadeep-patil/">LinkedIn</a> · <a href="https://github.com/Ratnadeep-2007?tab=repositories">Repositories</a></p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.gif">
+  <img src="./assets/banner-light.gif" width="920" alt="Olyder’s example checkout check moves from a $100 mismatch to a passing $75 result.">
+</picture>
+<h2>On the workbench</h2>
+<p><strong><a href="https://github.com/Ratnadeep-2007/Olyder">Olyder</a> · Acceptance checks for coding agents</strong></p>
+<p>Specify the result first, run the same checks on every attempt, and keep the output that explains the verdict. The repository includes an offline checkout replay.</p>
+<pre><code class="language-text">Cart total before discount  $100.00
+Spec expects                 $75.00
+Regression                  $100.00  FAIL
+After the fix                $75.00  PASS
+</code></pre>
+<h2>Other builds</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Ratnadeep-2007/Synora">Synora</a></td>
+<td>Connects project decisions with the meetings, messages, and uploads they came from.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI">VoiceRAG</a></td>
+<td>Retrieves documents from multilingual spoken queries.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Ratnadeep-2007/SpiderSmartSolution">Spider Smart Solution</a></td>
+<td>Tracks inventory records and their audit history.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn">Urban Sound CNN</a></td>
+<td>Tests binary classification on audio.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tools</strong> · Python, FastAPI, PostgreSQL, Qdrant, TypeScript, React, Next.js, Git.<br />
+<strong>Areas</strong> · AI agents, retrieval-augmented generation, and developer tooling.</p>
+
+    </main>
+    
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('[data-theme]')];
+  const rules = [...document.querySelectorAll('picture source')].map(source => [source, source.media]);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.theme;
+      root.style.colorScheme = mode === 'auto' ? '' : mode;
+      for (const [source, original] of rules) {
+        const scheme = original.match(/prefers-color-scheme:\s*(dark|light)/)?.[1];
+        if (mode === 'auto' || !scheme) source.media = original;
+        else if (mode !== scheme) source.media = 'not all';
+        else source.media = original.replace(/\s*and\s*\(prefers-color-scheme:[^)]+\)|\(prefers-color-scheme:[^)]+\)/, '').trim() || 'all';
+      }
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+</script>
+
+</body>
+</html>

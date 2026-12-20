@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blueprint · README preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../preview.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+      <a href="../index.html">← All concepts</a>
+      <div class="toolbar" role="group" aria-label="Preview theme">
+  <button type="button" data-theme="auto" aria-pressed="true">System</button>
+  <button type="button" data-theme="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+</div>
+      <a href="README.md">Markdown source ↗</a>
+    </div></header>
+    <main class="readme" aria-label="Blueprint candidate">
+<h1>Ratnadeep Patil</h1>
+<p>I build AI agents, retrieval systems, and tools that help people verify what the software did.</p>
+<p><a href="https://ratnadeep-signal-paths.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/ratnadeep-patil/">LinkedIn</a> · <a href="https://github.com/Ratnadeep-2007?tab=repositories">All repositories</a></p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.gif">
+  <img src="./assets/banner-light.gif" width="920" alt="Three circuit layers stack beneath a signal traveling from input to evidence.">
+</picture>
+<h2>Selected systems</h2>
+<h3><a href="https://github.com/Ratnadeep-2007/Olyder">Olyder</a></h3>
+<p>I built a CLI for checking an agent’s work against acceptance criteria you define. Its offline checkout replay catches a discount regression: the buggy code returns <strong>$100</strong>, while the repaired code returns the expected <strong>$75</strong>.</p>
+<h3><a href="https://github.com/Ratnadeep-2007/Synora">Synora</a></h3>
+<p>An architecture workspace and project record built from meetings, messages, and uploads. A saved decision stays linked to its source.</p>
+<h3><a href="https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI">VoiceRAG</a></h3>
+<p>A multilingual voice interface for dense retrieval, from a spoken question through transcription and document search.</p>
+<p><strong>Also built</strong> · <a href="https://github.com/Ratnadeep-2007/SpiderSmartSolution">Spider Smart Solution</a> tracks inventory and its audit history. <a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn">Urban Sound CNN</a> explores classifying audio with a convolutional network.</p>
+<h2>Tools I use</h2>
+<p><strong>Agents &amp; retrieval</strong> · RAG, Qdrant<br />
+<strong>Services &amp; data</strong> · Python, FastAPI, PostgreSQL<br />
+<strong>Interfaces</strong> · TypeScript, React, Next.js<br />
+<strong>Version control</strong> · Git</p>
+
+    </main>
+    
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('[data-theme]')];
+  const rules = [...document.querySelectorAll('picture source')].map(source => [source, source.media]);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.theme;
+      root.style.colorScheme = mode === 'auto' ? '' : mode;
+      for (const [source, original] of rules) {
+        const scheme = original.match(/prefers-color-scheme:\s*(dark|light)/)?.[1];
+        if (mode === 'auto' || !scheme) source.media = original;
+        else if (mode !== scheme) source.media = 'not all';
+        else source.media = original.replace(/\s*and\s*\(prefers-color-scheme:[^)]+\)|\(prefers-color-scheme:[^)]+\)/, '').trim() || 'all';
+      }
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+</script>
+
+</body>
+</html>

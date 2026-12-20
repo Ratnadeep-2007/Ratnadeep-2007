@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutaway · README preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../preview.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+      <a href="../index.html">← All concepts</a>
+      <div class="toolbar" role="group" aria-label="Preview theme">
+  <button type="button" data-theme="auto" aria-pressed="true">System</button>
+  <button type="button" data-theme="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+</div>
+      <a href="README.md">Markdown source ↗</a>
+    </div></header>
+    <main class="readme" aria-label="Cutaway candidate">
+<h1>Ratnadeep Patil</h1>
+<p>AI systems developer building verification tooling, retrieval pipelines, and full-stack software.</p>
+<p><a href="https://ratnadeep-signal-paths.vercel.app/">Signal Paths</a> · <a href="https://www.linkedin.com/in/ratnadeep-patil/">LinkedIn</a> · <a href="https://github.com/Ratnadeep-2007?tab=repositories">Repositories</a></p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.gif">
+  <img src="./assets/banner-light.png" width="920" alt="Architectural cross-section cutaway diagram by Ratnadeep Patil showing four system strata: Interface and Speech, Retrieval and Memory, Verification Gate with Olyder passing at $75, and Data and Audio ML.">
+</picture>
+<h2>Architectural Strata</h2>
+<h3>Layer 01 · Verification &amp; Reliability</h3>
+<ul>
+<li><strong><a href="https://github.com/Ratnadeep-2007/Olyder">Olyder</a></strong> — Acceptance specification and CLI for verifying AI-generated code deterministically against <code>olyder.json</code>. In its offline cart-pricing replay, broken discount logic returns <strong>$100</strong> and fails while fixed code returns the expected <strong>$75</strong> and passes.</li>
+</ul>
+<h3>Layer 02 · Retrieval &amp; Project Memory</h3>
+<ul>
+<li><strong><a href="https://github.com/Ratnadeep-2007/Synora">Synora</a></strong> — Autonomous multi-channel ingestion and living architecture workspace connecting meetings, messages, and uploads to bounded project memory.</li>
+<li><strong><a href="https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI">VoiceRAG</a></strong> — Voice-enabled dense retrieval system taking multilingual spoken queries through speech-to-text and vector search over <code>MSMARCO-XI</code>.</li>
+</ul>
+<h3>Layer 03 · Operational Systems &amp; Applied ML</h3>
+<ul>
+<li><strong><a href="https://github.com/Ratnadeep-2007/SpiderSmartSolution">Spider Smart Solution</a></strong> — Full-stack inventory management system preserving metadata records, audit trails, and version history.</li>
+<li><strong><a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn">Urban Sound CNN</a></strong> — Convolutional neural network study for binary sound classification using mel-spectrograms.</li>
+</ul>
+<h2>System Inventory</h2>
+<ul>
+<li><strong>Interfaces</strong> · <code>TypeScript</code>, <code>React</code>, <code>Next.js</code></li>
+<li><strong>Services &amp; Verification</strong> · <code>Python</code>, <code>FastAPI</code>, <code>AI agents</code>, <code>RAG</code></li>
+<li><strong>Storage &amp; Vectors</strong> · <code>PostgreSQL</code>, <code>Qdrant</code></li>
+<li><strong>Workflow</strong> · <code>Git</code></li>
+</ul>
+<details>
+<summary>Engineering notes</summary>
+<p>Research, build, verify, improve. Deterministic checks stay separated from generation so results remain inspectable, reproducible, and backed by evidence across <a href="https://ratnadeep-signal-paths.vercel.app/">Signal Paths</a> and <a href="https://github.com/Ratnadeep-2007?tab=repositories">GitHub</a>.</p>
+</details>
+
+    </main>
+    
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('[data-theme]')];
+  const rules = [...document.querySelectorAll('picture source')].map(source => [source, source.media]);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.theme;
+      root.style.colorScheme = mode === 'auto' ? '' : mode;
+      for (const [source, original] of rules) {
+        const scheme = original.match(/prefers-color-scheme:\s*(dark|light)/)?.[1];
+        if (mode === 'auto' || !scheme) source.media = original;
+        else if (mode !== scheme) source.media = 'not all';
+        else source.media = original.replace(/\s*and\s*\(prefers-color-scheme:[^)]+\)|\(prefers-color-scheme:[^)]+\)/, '').trim() || 'all';
+      }
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+</script>
+
+</body>
+</html>

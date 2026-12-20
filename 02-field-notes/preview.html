@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notes · README preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../preview.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+      <a href="../index.html">← All concepts</a>
+      <div class="toolbar" role="group" aria-label="Preview theme">
+  <button type="button" data-theme="auto" aria-pressed="true">System</button>
+  <button type="button" data-theme="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+</div>
+      <a href="README.md">Markdown source ↗</a>
+    </div></header>
+    <main class="readme" aria-label="Field Notes candidate">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.gif">
+  <img src="./assets/banner-light.gif" width="920" alt="An open engineering notebook with a plotted line, a project index, and a red bookmark.">
+</picture>
+<h1>Ratnadeep Patil</h1>
+<p>AI systems developer. I’m interested in what happens after a prototype works: how someone checks the result, traces a decision, or finds the document it came from.</p>
+<p><a href="https://ratnadeep-signal-paths.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/ratnadeep-patil/">LinkedIn</a> · <a href="https://github.com/Ratnadeep-2007?tab=repositories">Repositories</a></p>
+<hr />
+<h2>Notes from the work</h2>
+<p><strong>Can I reproduce the failure?</strong><br />
+<a href="https://github.com/Ratnadeep-2007/Olyder">Olyder</a> runs the checks specified for an agent’s work. Its checkout example is small enough to follow by hand: a fixed-price cart costs $100 before a 25% discount and $75 after it.</p>
+<p><strong>Where was that decision made?</strong><br />
+<a href="https://github.com/Ratnadeep-2007/Synora">Synora</a> keeps meetings and messages tied to the project memory and architecture they inform.</p>
+<p><strong>How can someone ask a question by voice?</strong><br />
+<a href="https://github.com/Ratnadeep-2007/Voice-Enabled-RAG-MSMARCO-XI">VoiceRAG</a> connects multilingual speech-to-text with dense retrieval over a document collection.</p>
+<h3>Other projects</h3>
+<ul>
+<li><a href="https://github.com/Ratnadeep-2007/SpiderSmartSolution">Spider Smart Solution</a> · Inventory management with an audit trail.</li>
+<li><a href="https://github.com/Ratnadeep-2007/urban-sound-binary-cnn">Urban Sound CNN</a> · A binary audio-classification study.</li>
+</ul>
+<details>
+<summary>What I work with</summary>
+<p>Python and FastAPI for services, PostgreSQL for application data, and Qdrant for retrieval. TypeScript, React, and Next.js for interfaces. Git for version history, with agents and RAG where the problem calls for them.</p>
+</details>
+
+    </main>
+    
+<script>
+  const root = document.documentElement;
+  const buttons = [...document.querySelectorAll('[data-theme]')];
+  const rules = [...document.querySelectorAll('picture source')].map(source => [source, source.media]);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.theme;
+      root.style.colorScheme = mode === 'auto' ? '' : mode;
+      for (const [source, original] of rules) {
+        const scheme = original.match(/prefers-color-scheme:\s*(dark|light)/)?.[1];
+        if (mode === 'auto' || !scheme) source.media = original;
+        else if (mode !== scheme) source.media = 'not all';
+        else source.media = original.replace(/\s*and\s*\(prefers-color-scheme:[^)]+\)|\(prefers-color-scheme:[^)]+\)/, '').trim() || 'all';
+      }
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    });
+  }
+</script>
+
+</body>
+</html>
